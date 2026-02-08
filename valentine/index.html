@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine 💘</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6ee;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        img {
+            width: 80%;
+            max-width: 300px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+
+        .buttons {
+            position: relative;
+            height: 120px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            margin-right: 10px;
+        }
+
+        #noBtn {
+            background-color: #cccccc;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main">
+    <img src="monkey-question.gif" alt="Monkey love">
+    <h1>Mia will you be my valentine?</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+</div>
+
+<script>
+    function moveNo() {
+        const noBtn = document.getElementById("noBtn");
+        const container = document.querySelector(".buttons");
+
+        const maxX = container.offsetWidth - noBtn.offsetWidth;
+        const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    function sayYes() {
+        const main = document.getElementById("main");
+        main.innerHTML = `
+            <img src="monkey-yes.gif" alt="Monkey kiss">
+            <h1>I knew you would say yes!</h1>
+        `;
+    }
+</script>
+
+</body>
+</html>
